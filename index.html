@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Odds — what a betting market actually implies</title>
+<meta name="description" content="Strip the bookmaker's margin out of any set of odds and see the fair price of each outcome. No sign-up, no tracking, nothing leaves the page.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pitch Odds</h1>
+    <p class="sub">Paste the prices, see what the market really thinks. The margin is stripped out in your browser — nothing is sent anywhere.</p>
+  </header>
+
+  <section class="card">
+    <div class="controls">
+      <div class="group" role="group" aria-label="normalisation method">
+        <span class="lbl">Method</span>
+        <button data-method="power" class="on" title="Power / logarithmic normalisation — keeps the shape of the prices">Power</button>
+        <button data-method="normalise" title="Plain proportional split of the implied probabilities">Proportional</button>
+        <button data-method="shin" title="Shin's model — assumes a share of informed money in the book">Shin</button>
+      </div>
+      <div class="group" role="group" aria-label="odds format">
+        <span class="lbl">Format</span>
+        <button data-format="decimal" class="on">Decimal</button>
+        <button data-format="american">American</button>
+      </div>
+    </div>
+
+    <div id="rows" class="rows"></div>
+    <button id="addRow" class="ghost">+ outcome</button>
+    <p id="error" class="error" role="alert"></p>
+    <div id="summary" class="summary"></div>
+    <div id="out"></div>
+  </section>
+
+  <section class="card">
+    <h2>Dutch the book</h2>
+    <p class="muted">Split a stake across every outcome so each one returns the same amount. The guaranteed loss is the margin.</p>
+    <label class="inline">Total stake <input id="bank" type="number" min="0" step="1" value="100"></label>
+    <div id="dutch"></div>
+  </section>
+
+  <section class="card">
+    <h2>Kelly stake</h2>
+    <p class="muted">How much of your bankroll the fair probability says to back, if you trust the fair price over the book's.</p>
+    <label class="inline">Back outcome # <input id="back" type="number" min="0" step="1" value="0"></label>
+    <div id="kelly"></div>
+  </section>
+
+  <section class="card explain">
+    <h2>What the numbers mean</h2>
+    <p><b>Quoted</b> is the price you are offered. <b>Raw %</b> is 1 / price: the book's own claim, which always adds up to more than 100% — that excess is the <b>overround</b>, and the <b>margin</b> is the slice of your stake it costs you.</p>
+    <p><b>Fair %</b> is the price with the margin removed, so it adds up to exactly 100%. <b>Fair odds</b> are that probability turned back into a price. <b>Edge</b> compares the two: positive means the book is offering you more than the fair price.</p>
+    <p>The three methods differ in how they share the margin. Proportional splits it evenly, which is known to overrate longshots. Power keeps the relative shape of the prices and is the usual default. Shin's model assumes some of the money in the market is informed and solves for that share.</p>
+  </section>
+
+  <footer>
+    <p>Open source. <a href="https://github.com/jackbobddddd-eng/pitch-odds">Source and issues on GitHub</a>.</p>
+    <p class="muted small">For understanding prices, not for betting advice. Every model here is an estimate; a market can be right and you can be wrong.</p>
+  </footer>
+</main>
+<script src="js/odds.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
