@@ -41,6 +41,50 @@ The margin has to come out of *somewhere*, and there is no single right answer.
 
 All three agree exactly on a book with no margin.
 
+## A worked example
+
+To see where the three methods diverge, take three three-way books for the same match: a tight book (`1.90 / 3.50 / 4.20`), a wide book (`1.75 / 3.60 / 4.80`), and a deliberately lopsided book (`1.20 / 7.00 / 15.00`).
+
+```
+node cli.js --method power 1.90 3.50 4.20
+node cli.js --method normalise 1.90 3.50 4.20
+node cli.js --method shin 1.90 3.50 4.20
+
+node cli.js --method power 1.75 3.60 4.80
+node cli.js --method normalise 1.75 3.60 4.80
+node cli.js --method shin 1.75 3.60 4.80
+
+node cli.js --method power 1.20 7.00 15.00
+node cli.js --method normalise 1.20 7.00 15.00
+node cli.js --method shin 1.20 7.00 15.00
+```
+
+**Tight book (`1.90 3.50 4.20`)** — margin `4.8%`
+
+| Method | Favourite fair % | Longshot fair % | Margin |
+|---|---|---|---|
+| Proportional (`normalise`) | 50.1% | 22.7% | 4.8% |
+| Power | 51.0% | 22.2% | 4.8% |
+| Shin | 50.7% | 22.3% | 4.8% |
+
+**Wide book (`1.75 3.60 4.80`)** — margin `5.4%`
+
+| Method | Favourite fair % | Longshot fair % | Margin |
+|---|---|---|---|
+| Proportional (`normalise`) | 54.0% | 19.7% | 5.4% |
+| Power | 55.3% | 19.0% | 5.4% |
+| Shin | 54.9% | 19.1% | 5.4% |
+
+**Lopsided book (`1.20 7.00 15.00`)** — margin `4.1%`
+
+| Method | Favourite fair % | Longshot fair % | Margin |
+|---|---|---|---|
+| Proportional (`normalise`) | 79.9% | 6.4% | 4.1% |
+| Power | 82.2% | 5.4% | 4.1% |
+| Shin | 81.4% | 5.6% | 4.1% |
+
+Proportional assumes the bookmaker applies margin uniformly across all outcomes, power assumes margin scales logarithmically with implied probability, and Shin assumes a fraction of informed bettors forces wider shading on longshots. In practice, on a tight book the methods sit within a percentage point of each other, but on a wide or lopsided book the spread between proportional and power/Shin on the favourite (`2.3%` on the lopsided example) and on the longshot (`1.0%` in probability, or `15.64` vs `18.37` in fair odds) is larger than almost any edge you are likely to find — so the choice of method changes the fair price more than the bet itself.
+
 ## Run it
 
 There is nothing to install. The page is three static files plus one script:
